@@ -103,9 +103,9 @@ const alan=q=>{
   return `<fieldset ${q.istege?'data-istege':'data-k'}="${q.k}" id="s-${q.k}"><legend><label for="${q.k}">${q.metin}</label></legend><div${q.tur==='sayi'?' class="kisa"':''}><input type="text" id="${q.k}" value="${v}" autocomplete="off" ${q.tur==='sayi'?`inputmode="numeric" maxlength="2" style="flex:none" data-az="${q.enAz}" data-cok="${q.enCok}"`:'maxlength="100"'}>${q.birim||''}</div><p class="m">${q.tur==='sayi'?`${q.enAz} ile ${q.enCok} arasında bir sayı yazınız.`:BOS_UYARI}</p></fieldset>`};
 const onayKutu=(k,metin,uyari)=>`<fieldset ${uyari?'data-k':'data-istege'}="${k}"><label class="onay"><input type="checkbox" id="${k}"${S.y[k]?' checked':''}><span>${metin}</span></label>${uyari?'<p class="m">Devam etmek için bu onay gereklidir. Katılmak istemiyorsanız sayfayı kapatabilirsiniz.</p>':''}</fieldset>`;
 Object.assign(CIZ,{
-onam:()=>`<h1 tabindex="-1">Bilgilendirilmiş onam formu</h1><p><strong>Araştırmanın adı:</strong> ${esc(ONAM.arastirma)}</p><p><strong>Araştırmacılar:</strong> ${esc(ONAM.arastirmacilar)}</p><p>Sayın Katılımcı,</p>${ONAM.metin.map(b=>`<h2>${b.baslik}</h2>${(b.p||[]).map(p=>`<p>${metinle(p)}</p>`).join('')}${b.liste?`<ul>${b.liste.map(l=>`<li>${metinle(l)}</li>`).join('')}</ul>`:''}${b.son?`<p>${metinle(b.son)}</p>`:''}`).join('')}<h2>Onayınız</h2>${ONAM.onaylar.map((d,i)=>onayKutu('onay'+(i+1),d,true)).join('')}<details><summary>Ayrıntılar: hangi hizmet, hangi bilgi?</summary>${ONAM.ayrintilar.map(d=>`<p>${d}</p>`).join('')}</details>`,
+onam:()=>`<h1 tabindex="-1">Bilgilendirilmiş onam formu</h1><p><strong>Araştırmanın adı:</strong> ${esc(ONAM.arastirma)}</p><p><strong>Araştırmacılar:</strong> ${esc(ONAM.arastirmacilar)}</p><p>Sayın Katılımcı,</p>${ONAM.metin.map(p=>`<p>${metinle(p)}</p>`).join('')}${ONAM.onaylar.map((d,i)=>onayKutu('onay'+(i+1),d,true)).join('')}`,
 iletisim:()=>`<h1 tabindex="-1">İletişim bilgileri</h1><p>${ONAM.iletisim}</p><div class="box"><p>Bu bir deneme. Buraya yazdıklarınız kaydedilmez ve hiçbir yere gönderilmez; alanları boş da bırakabilirsiniz.</p></div>${ONAM.alanlar.map(([k,d])=>`<fieldset><legend><label for="${k}">${d}</label></legend><input type="${k==='eposta'?'email':'text'}" id="${k}" value="${esc(S.y[k]||'')}" autocomplete="off"></fieldset>`).join('')}${ONAM.istekler.map((d,i)=>onayKutu('istek'+(i+1),d)).join('')}`,
-bGiris:()=>`<h1 tabindex="-1">Başlangıç anketi</h1><p>Yaklaşık 20 dakika sürer ve yalnızca bir kez doldurulur.</p>`,
+bGiris:()=>`<h1 tabindex="-1">Başlangıç anketi</h1><p>Yaklaşık 15 dakika sürer ve yalnızca bir kez doldurulur.</p>`,
 hakkinda:()=>`<h1 tabindex="-1">Hakkınızda</h1>`+HAKKINDA.map(alan).join(''),
 kayip:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+alan(KAYIP[0]),
 kayip2:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+KAYIP.slice(1).map(alan).join(''),
@@ -119,7 +119,7 @@ const sonraki=()=>P.deneme&&DENEME==='aksam'?`<div class="box" style="margin-top
 function menu(){
   const kart=(d,b,m)=>`<a class="kart" href="${adres(d)}"><b>${b}</b>${m}</a>`;
   $('bar').hidden=true;
-  app.innerHTML='<h1>Pilot formları</h1><p>Araştırmacılar için deneme sayfası.</p>'+kart('kayit','Kayıt formu','Onam, iletişim bilgileri ve başlangıç anketi; bir kez, yaklaşık 20 dakika')+kart('aksam','Akşam formu','Yedi akşam boyunca her akşam, yaklaşık 7–8 dakika');
+  app.innerHTML='<h1>Pilot formları</h1><p>Araştırmacılar için deneme sayfası.</p>'+kart('kayit','Kayıt formu','Onam, iletişim bilgileri ve başlangıç anketi; bir kez, yaklaşık 15 dakika')+kart('aksam','Akşam formu','Yedi akşam boyunca her akşam, yaklaşık 5 dakika');
 }
 [0,1,2,3].forEach(n=>CIZ['m'+n]=()=>`<h1 tabindex="-1">Bu zamanları nasıl yaşadın?</h1><p>Aşağıdaki ifadeleri bugün kendine ait hissettiğin, kendinden bir parça hissettiğin ya da kendine ayırdığın zamanları düşünerek değerlendir.</p><details><summary>Bu zamanlar ne demekti?</summary><p>${ACIKLAMA}</p></details><p class="dim">İfade ${n*7+1}–${n*7+7} / 28</p>`+MADDE.slice(n*7,n*7+7).map((d,i)=>soru('zko'+(n*7+i+1),d,bes,KATIL)).join(''));
 
