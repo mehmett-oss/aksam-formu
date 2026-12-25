@@ -34,6 +34,8 @@ const UC=[
   '… kendinden bir parça hissettiğin zamanlar oldu?',
   '… kendine ayırdığın zamanlar oldu?'
 ];
+// Kavram açıklaması: üç dereceli sorunun başında ve 28 maddenin her sayfasında (dokununca) görünür.
+const ACIKLAMA='Bazı zamanları kendimize ait hisseder, kendimizden bir parça gibi yaşar ya da kendimize ayırırız. Bu uzun bir süre de olabilir, kısacık bir an da. Tek başınayken, başkalarıyla, derste ya da işte yaşanabilir. Bugün aklına gelen geçmiş bir zaman ya da geleceğe dair bir düşünce de olabilir.';
 // Güne uyarlanmış 28 madde; sıra ve sayı değişirse Kod.gs içindeki ZKO da değişmeli.
 const MADDE=[
   "Bugün kendimden bir parça hissettiğim zamanlarda kontrol bendeydi.",
