@@ -80,47 +80,17 @@ const GERI=[
 const ONAM={
   arastirma:"Üniversite Öğrencilerinde Zamanı Kendileme, Stres ve Psikolojik Dayanıklılık",
   arastirmacilar:"Doç. Dr. Mehmet Karasu, Sümeyra Öğuzlu ve Şüheda Işık Durur, Van Yüzüncü Yıl Üniversitesi Psikoloji Bölümü",
-  // Her bölüm: baslik, p (paragraflar), liste (madde imleri), son (listeden sonraki paragraf)
   metin:[
-    {baslik:"Kısaca",liste:[
-      "Yaklaşık 20 dakikalık bir başlangıç anketi ve 7 akşam boyunca yaklaşık 7–8 dakikalık bir form dolduracaksınız.",
-      "Katılım gönüllüdür; istediğiniz zaman, gerekçe göstermeden ayrılabilirsiniz.",
-      "Yanıtlarınız adınızla değil, bir kodla saklanır.",
-      "Yanıtlarınız anlık olarak izlenmez. Acil bir durumda 112’yi arayınız."
-    ],son:"Bu özet metnin yerine geçmez; onay vermeden önce lütfen aşağıdaki bilgilerin tamamını okuyunuz."},
-    {baslik:"Ne yapacaksınız?",p:[
-      "Bu araştırma, insanların zamanlarını nasıl yaşadıklarının günlük duygu durumu ve stresle ilişkisini incelemektedir. Önce yaklaşık 20 dakikalık bir başlangıç anketi dolduracaksınız.",
-      "Ertesi akşamdan başlayarak 7 akşam boyunca saat 20.00’de telefonunuza Samply uygulamasından bir bildirim gelecek ve sizi yaklaşık 7–8 dakikalık bir forma yönlendirecektir. Saat 22.00’de bir hatırlatma gelecektir; formu doldurduysanız bunu dikkate almayabilirsiniz. Form gece 02.00’ye kadar açık kalacaktır."]},
-    {baslik:"Gönüllülük ve ayrılma",p:[
-      "Katılım tamamen gönüllüdür. İstediğiniz zaman, gerekçe göstermeden ve hiçbir yaptırımla karşılaşmadan ayrılabilirsiniz. Bunun için Samply’de çalışmadan çıkmanız ya da vanspag@gmail.com adresine yazmanız yeterlidir. Bu adresi yalnızca araştırmacılar Sümeyra Öğuzlu ve Şüheda Işık Durur okur.",
-      "Veri toplama bitene kadar aynı adrese yazarak o güne kadarki verilerinizin silinmesini de isteyebilirsiniz. Veri toplama bittiğinde kimliğinizle kodunuzu eşleştiren dosya silinir. Bu tarihten sonra hangi yanıtların size ait olduğu belirlenemeyeceği için silme talebi karşılanamaz."]},
-    {baslik:"İlave puan",p:[
-      "Araştırmanın yürütücüsünün verdiği ve ilave puan duyurusu yapılan bir derse kayıtlıysanız bu dersten en fazla 9 ilave puan alabilirsiniz. Puan, başlangıç anketi ve doldurduğunuz akşam sayısıyla orantılıdır; erken ayrılırsanız o güne kadar kazandığınız puan korunur.",
-      "Dersin sorumlusuna dönem sonunda yalnızca ad, öğrenci numarası ve puan miktarını içeren bir liste verilir; bu listede yanıtlarınız yer almaz. Katılıp katılmamanız ders notunuzu başka hiçbir biçimde etkilemez.",
-      "Diğer katılımcılara puan verilmez. Haklarınız her iki durumda da aynıdır. İsteyen herkese kendi 7 gününe ilişkin kısa bir kişisel özet, genel sonuçların özeti ve katılım belgesi e-postayla gönderilir. Para ödülü ya da çekiliş yoktur."]},
-    {baslik:"Olası riskler ve destek",p:[
-      "Çalışmanın bilinen bir riski yoktur; bazı sorular günlük zorluklarınızı düşünmenize yol açabilir. Başlangıç anketinde son bir yıl içinde bir yakınınızı kaybedip kaybetmediğinize ilişkin isteğe bağlı sorular vardır. Bunları “yanıtlamak istemiyorum” diyerek geçebilirsiniz; bu, katılımınızı ya da puanınızı etkilemez. Çalışmanın size doğrudan bir yararı olmayabilir; ancak yanıtlarınız zamanın günlük iyi oluşla ilişkisini anlamamıza katkı sağlayacaktır.",
-      "Yanıtlarınız araştırma ekibi tarafından anlık olarak izlenmez. Kendinizi kötü hissederseniz ya da acil yardıma ihtiyaç duyarsanız araştırmacıların size ulaşmasını beklemeyiniz; 112’yi arayınız ya da her formun sonundaki destek kaynaklarına başvurunuz. Van Yüzüncü Yıl Üniversitesi Psikolojik Danışmanlık ve Rehberlik, Araştırma ve Uygulama Merkezi (PDR Merkezi) öğrencilere ücretsiz psikolojik destek verir: Eğitim Fakültesi arkası, Zeve Kampüsü, Van; telefon 0432 225 17 01 ve 444 50 65 (dahili 23527, 23528).",
-      "Art arda üç akşam en az orta düzeyde olumsuz duygu bildirirseniz size destek kaynaklarını hatırlatan otomatik bir e-posta gönderilebilir."]},
-    {baslik:"Bilgileriniz nasıl saklanır?",p:[
-      "Bildirimler, Almanya’daki Konstanz Üniversitesi’nin Samply uygulamasıyla gelir. Uygulamaya e-posta adresinizle kaydolursunuz; bu adres araştırmacılarla paylaşılmaz.",
-      "Yanıtlarınız adınızla değil, bir kodla üniversitemizin Google hesabında saklanır ve yalnızca araştırma ekibi tarafından kullanılır. Kodlanmış yanıtlar ilk yayından 5 yıl sonra imha edilir. Sonuçlar yalnızca toplu olarak, kimliğinizi ortaya çıkarmayacak biçimde raporlanır.",
-      "Kimlik ve iletişim bilgileriniz, yanıtlarınızdan ayrı olarak üniversitenin kurumsal hesabında saklanır ve yalnızca araştırma ekibi tarafından kullanılır. Dersin sorumlusu dönem sonuna kadar bu bilgilere bakmaz. Bilgiler ilave puan, destek mesajı ve istediğiniz özet ya da belge için kullanılır; veri toplama bittikten sonra silinir.",
-      "Başlangıç anketinde ruh sağlığınıza ilişkin sorular vardır. Bu yanıtlar 6698 sayılı Kişisel Verilerin Korunması Kanunu’na göre özel nitelikli kişisel veridir ve yalnızca açık rızanızla, bu araştırma amacıyla işlenir."]},
-    {baslik:"Etik kurul onayı ve iletişim",p:[
-      "Bu araştırma Van Yüzüncü Yıl Üniversitesi Sosyal ve Beşeri Bilimleri Yayın Etik Kurulu tarafından [TARİH] tarih ve [SAYI] sayılı kararla onaylanmıştır. Sorularınız için: Sümeyra Öğuzlu ve Şüheda Işık Durur, vanspag@gmail.com"]}
+    "Bu araştırma, üniversite öğrencilerinin zamanlarını nasıl yaşadıklarının günlük duygu ve stresle ilişkisini inceliyor. Önce yaklaşık 15 dakikalık bir başlangıç anketi dolduracaksınız. Ertesi akşamdan başlayarak 7 akşam saat 20.00’de Samply uygulamasından gelen bir bildirim, sizi yaklaşık 5 dakikalık bir forma yönlendirecektir.",
+    "Katılım gönüllüdür; istediğiniz zaman gerekçe göstermeden ayrılabilirsiniz. Bazı sorular ruh hâlinizle ve günlük zorluklarınızla ilgilidir. Zorlandığınız günlerde size destek kaynaklarını hatırlatan bir e-posta gönderilebilir.",
+    "Yanıtlarınız adınızla değil bir kodla saklanır, yalnızca araştırma ekibi tarafından kullanılır ve toplu olarak raporlanır. Kimlik ve iletişim bilgileriniz ayrı tutulur, veri toplama bitince silinir.",
+    "İlave puan duyurusu yapılan bir derse kayıtlıysanız, katılımınızla orantılı olarak en fazla 9 puan alabilirsiniz. Katılmamanız ders notunuzu olumsuz etkilemez. Dersin sorumlusu dönem sonuna kadar kimin katıldığına bakmaz.",
+    "Bu araştırma Van Yüzüncü Yıl Üniversitesi Sosyal ve Beşeri Bilimleri Yayın Etik Kurulu tarafından onaylanmıştır. Sorularınız ve ayrılma talebiniz için: vanspag@gmail.com"
   ],
   onaylar:[
-    "Yukarıdaki bilgileri okudum ve anladım. 18 yaşından büyüğüm ve bu araştırmaya gönüllü olarak katılmayı kabul ediyorum.",
-    "Ruh sağlığıma ilişkin yanıtlarımın (özel nitelikli kişisel veri) yukarıda açıklanan amaçla işlenmesine açık rıza veriyorum.",
-    "Verilerimin bu hizmetler aracılığıyla, Türkiye dışındaki sunucularda da işlenmesini kabul ediyorum."
-  ],
-  // Son onay kutusunun hemen altında, dokununca açılır
-  ayrintilar:[
-    "<strong>Samply:</strong> Kaydolduğunuz e-posta adresi ve giriş bilgileriniz Almanya’daki Konstanz Üniversitesi sunucusunda tutulur.",
-    "<strong>Google:</strong> Kodlanmış yanıtlarınız ve iletişim bilgileriniz üniversitemizin Google hesabındadır; Google bunları Türkiye dışındaki sunucularda da işleyebilir.",
-    "<strong>GitHub:</strong> Form sayfası buradan açılır. Yanıtlarınız GitHub’a gönderilmez; GitHub yalnızca IP adresiniz gibi bağlantı bilgilerini görebilir.",
-    "Çalışma bu hizmetlerle yürütüldüğü için bu onayı vermezseniz katılamazsınız."
+    "18 yaşından büyüğüm, bilgileri okudum ve gönüllü olarak katılıyorum.",
+    "Ruh sağlığıma ilişkin yanıtlarımın bu araştırma için işlenmesini kabul ediyorum.",
+    "Verilerimin Samply (Almanya), Google ve GitHub hizmetleri aracılığıyla yurt dışında da işlenmesini kabul ediyorum."
   ],
   iletisim:"Yanıtlarınızdan ayrı saklanır.",
   alanlar:[["ad","Ad-soyad"],["ogrno","Öğrenci numarası (yalnızca ilave puan alacaksanız)"],["eposta","E-posta"]],
