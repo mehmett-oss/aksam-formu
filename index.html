@@ -124,10 +124,18 @@ function menu(){
 [0,1,2,3].forEach(n=>CIZ['m'+n]=()=>`<h1 tabindex="-1">Bu zamanları nasıl yaşadın?</h1><p>Aşağıdaki ifadeleri bugün kendine ait hissettiğin, kendinden bir parça hissettiğin ya da kendine ayırdığın zamanları düşünerek değerlendir.</p><details><summary>Bu zamanlar ne demekti?</summary><p>${ACIKLAMA}</p></details><p class="dim">İfade ${n*7+1}–${n*7+7} / 28</p>`+MADDE.slice(n*7,n*7+7).map((d,i)=>soru('zko'+(n*7+i+1),d,bes,KATIL)).join(''));
 
 function saatYaz(){const o=$('saat');if(!o)return;o.textContent=saat(S.y.saat);o.className=S.y.saat===undefined?'no':''}
+// Gece yarısından sonra (Türkiye saati) "bugün" bildirimin geldiği gündür. Denemede &gece=1 notu her saatte gösterir.
+const GECE_SAYFA=['giris','duygu','olay','uc','m0','m1','m2','m3','bos'];
+function geceNotu(){
+  const d=new Date(),s=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Istanbul',hour:'2-digit',hourCycle:'h23'}).format(d);
+  if(!GECE_SAYFA.includes(S.sayfa)||s>=5&&!(P.deneme&&Q.get('gece')==='1'))return '';
+  const gun=new Intl.DateTimeFormat('tr-TR',{timeZone:'Europe/Istanbul',day:'numeric',month:'long',weekday:'long'}).format(new Date(d-5*36e5));
+  return `<div class="box"><p><strong>Saat 00.00’ı geçti.</strong> “Bugün” derken bildirimin geldiği günü (${gun}) düşün.</p></div>`;
+}
 function ciz(odak){
   const p=yol(),i=p.indexOf(S.sayfa),son=i===p.length-1;
   document.querySelector('#bar i').style.width=100*i/(p.length-1)+'%';
-  app.innerHTML=CIZ[S.sayfa]()+(son?sonraki():`<p class="hata" id="hata" role="alert" hidden></p><nav>${i?'<button id="geriye">Geri</button>':''}<button class="go" id="ileri">${['giris','bGiris'].includes(S.sayfa)?'Başla':i===p.length-2?'Gönder':'İleri'}</button></nav>`);
+  app.innerHTML=CIZ[S.sayfa]().replace('</h1>',()=>'</h1>'+geceNotu())+(son?sonraki():`<p class="hata" id="hata" role="alert" hidden></p><nav>${i?'<button id="geriye">Geri</button>':''}<button class="go" id="ileri">${['giris','bGiris'].includes(S.sayfa)?'Başla':i===p.length-2?'Gönder':'İleri'}</button></nav>`);
   saatYaz();
   if(odak){scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true})}
 }
