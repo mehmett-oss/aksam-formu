@@ -95,7 +95,7 @@ const ONAM={
       "Veri toplama bitene kadar aynı adrese yazarak o güne kadarki verilerinizin silinmesini de isteyebilirsiniz. Veri toplama bittiğinde kimliğinizle kodunuzu eşleştiren dosya silinir. Bu tarihten sonra hangi yanıtların size ait olduğu belirlenemeyeceği için silme talebi karşılanamaz."]},
     {baslik:"İlave puan",p:[
       "Araştırmanın yürütücüsünün verdiği ve ilave puan duyurusu yapılan bir derse kayıtlıysanız bu dersten en fazla 9 ilave puan alabilirsiniz. Puan, başlangıç anketi ve doldurduğunuz akşam sayısıyla orantılıdır; erken ayrılırsanız o güne kadar kazandığınız puan korunur.",
-      "Kimin katıldığını yalnızca Sümeyra Öğuzlu ve Şüheda Işık Durur takip eder. Dersin sorumlusu olan yürütücü bu bilgiye dönem boyunca bakmaz; dönem sonunda yalnızca ad, öğrenci numarası ve puan miktarını içeren bir liste alır ve yanıtlarınızı görmez. Katılıp katılmamanız ders notunuzu başka hiçbir biçimde etkilemez.",
+      "Dersin sorumlusuna dönem sonunda yalnızca ad, öğrenci numarası ve puan miktarını içeren bir liste verilir; bu listede yanıtlarınız yer almaz. Katılıp katılmamanız ders notunuzu başka hiçbir biçimde etkilemez.",
       "Diğer katılımcılara puan verilmez. Haklarınız her iki durumda da aynıdır. İsteyen herkese kendi 7 gününe ilişkin kısa bir kişisel özet, genel sonuçların özeti ve katılım belgesi e-postayla gönderilir. Para ödülü ya da çekiliş yoktur."]},
     {baslik:"Olası riskler ve destek",p:[
       "Çalışmanın bilinen bir riski yoktur; bazı sorular günlük zorluklarınızı düşünmenize yol açabilir. Başlangıç anketinde son bir yıl içinde bir yakınınızı kaybedip kaybetmediğinize ilişkin isteğe bağlı sorular vardır. Bunları “yanıtlamak istemiyorum” diyerek geçebilirsiniz; bu, katılımınızı ya da puanınızı etkilemez. Çalışmanın size doğrudan bir yararı olmayabilir; ancak yanıtlarınız zamanın günlük iyi oluşla ilişkisini anlamamıza katkı sağlayacaktır.",
@@ -104,7 +104,7 @@ const ONAM={
     {baslik:"Bilgileriniz nasıl saklanır?",p:[
       "Bildirimler, Almanya’daki Konstanz Üniversitesi’nin Samply uygulamasıyla gelir. Uygulamaya e-posta adresinizle kaydolursunuz; bu adres araştırmacılarla paylaşılmaz.",
       "Yanıtlarınız adınızla değil, bir kodla üniversitemizin Google hesabında saklanır ve yalnızca araştırma ekibi tarafından kullanılır. Kodlanmış yanıtlar ilk yayından 5 yıl sonra imha edilir. Sonuçlar yalnızca toplu olarak, kimliğinizi ortaya çıkarmayacak biçimde raporlanır.",
-      "Adınız, öğrenci numaranız ve e-postanız yanıtlarınızdan ayrı bir dosyada, yürütücünün üniversitedeki kurumsal hesabında tutulur. Bu dosyayı veri toplama süresince yalnızca Sümeyra Öğuzlu ve Şüheda Işık Durur kullanır; yürütücü bu sürede dosyayı açmaz. Dosya veri toplama bittikten sonra silinir. E-postanız otomatik destek mesajını ve isterseniz kişisel özetinizi, genel sonuçları ve katılım belgenizi göndermek için; adınız ilave puan listesi ve isterseniz katılım belgeniz için; öğrenci numaranız yalnızca ilave puan listesi için kullanılır.",
+      "Kimlik ve iletişim bilgileriniz, yanıtlarınızdan ayrı olarak üniversitenin kurumsal hesabında saklanır ve yalnızca araştırma ekibi tarafından kullanılır. Dersin sorumlusu dönem sonuna kadar bu bilgilere bakmaz. Bilgiler ilave puan, destek mesajı ve istediğiniz özet ya da belge için kullanılır; veri toplama bittikten sonra silinir.",
       "Başlangıç anketinde ruh sağlığınıza ilişkin sorular vardır. Bu yanıtlar 6698 sayılı Kişisel Verilerin Korunması Kanunu’na göre özel nitelikli kişisel veridir ve yalnızca açık rızanızla, bu araştırma amacıyla işlenir."]},
     {baslik:"Etik kurul onayı ve iletişim",p:[
       "Bu araştırma Van Yüzüncü Yıl Üniversitesi Sosyal ve Beşeri Bilimleri Yayın Etik Kurulu tarafından [TARİH] tarih ve [SAYI] sayılı kararla onaylanmıştır. Sorularınız için: Sümeyra Öğuzlu ve Şüheda Işık Durur, vanspag@gmail.com"]}
@@ -121,7 +121,7 @@ const ONAM={
     "<strong>GitHub:</strong> Form sayfası buradan açılır. Yanıtlarınız GitHub’a gönderilmez; GitHub yalnızca IP adresiniz gibi bağlantı bilgilerini görebilir.",
     "Çalışma bu hizmetlerle yürütüldüğü için bu onayı vermezseniz katılamazsınız."
   ],
-  iletisim:"Yanıtlarınızdan ayrı bir dosyada saklanır.",
+  iletisim:"Yanıtlarınızdan ayrı saklanır.",
   alanlar:[["ad","Ad-soyad"],["ogrno","Öğrenci numarası (yalnızca ilave puan alacaksanız)"],["eposta","E-posta"]],
   istekler:[
     "Çalışma sonunda kendi günlerime ilişkin kişisel özeti ve genel sonuçları e-postayla almak istiyorum.",
