@@ -20,14 +20,17 @@ const DERECE=[
   'Fazla',
   'Çok fazla'
 ];
+// Günlük Stresli Olaylar Envanteri, yayımlanmış Türkçe maddeler (özgün: Almeida vd., 2002).
+// Metnin kaynağı: Aşçıgil, Günaydın ve Selçuk, https://osf.io/d9mb4/files/czatg s. 2; aynı ekip: Selçuk vd., 2024, JPSP 126(5), https://osf.io/tvpzc
+// İfadeler aynen alındı; yalnızca "siz" hitabı "sen" yapıldı ve partnerle ilgili alt soru çıkarıldı.
 const OLAY=[
-  'Bugün biriyle tartıştın mı?',
-  'Bugün bir tartışmaya dönüşebilecek bir durumu, tartışmamak için geçiştirdin mi?',
-  'Bugün okulda ya da işte stresli bir şey oldu mu?',
-  'Bugün evde stresli bir şey oldu mu?',
-  'Bugün yaşın, cinsiyetin, kökenin ya da başka bir özelliğin nedeniyle haksız bir muameleye uğradın mı?',
-  'Bugün yakın bir arkadaşının ya da akrabanın başına stresli bir şey geldi mi?',
-  'Bugün çoğu insanın stresli bulacağı başka bir şey oldu mu?'
+  'Bugün herhangi biriyle bir tartışma veya anlaşmazlık yaşadın mı?',
+  'Bugün tartışmaya neden olabilecek bir düşünceni sırf anlaşmazlık çıkmasın diye dile getirmekten kaçındığın oldu mu? (önceki sorularda belirttiğin olaylar dışında)',
+  'Bugün işinde ya da okulda, çoğu insan için stresli olabilecek bir olay yaşadın mı? (önceki sorularda belirttiğin olaylar dışında)',
+  'Bugün evinde ya da yaşadığın yerde, çoğu insan için stresli olabilecek bir olay yaşadın mı? (önceki sorularda belirttiğin olaylar dışında)',
+  'Birçok kişi ırk, cinsiyet veya yaş gibi nedenlerden ötürü ayrımcılığa maruz kalıyor. Bugün başına böyle bir olay geldi mi? (önceki sorularda belirttiğin olaylar dışında)',
+  'Bugün yakın bir arkadaşının veya bir akrabanın başına seni endişelendiren veya strese sokan bir şey geldi mi? (önceki sorularda belirttiğin olaylar dışında)',
+  'Önceki sorularda belirttiğin olaylar dışında, bugün çoğu insan için stresli olabilecek başka bir olay yaşadın mı?'
 ];
 const UC=[
   '… kendine ait hissettiğin zamanlar oldu?',
