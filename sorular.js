@@ -86,7 +86,7 @@ const ONAM={
   metin:[
     "Bu araştırma, üniversite öğrencilerinin zamanlarını nasıl yaşadıklarının günlük duygu ve stresle ilişkisini inceliyor. Önce yaklaşık 15 dakikalık bir başlangıç anketi dolduracaksınız. Ertesi akşamdan başlayarak 7 akşam saat 20.00’de Samply uygulamasından gelen bir bildirim, sizi yaklaşık 5 dakikalık bir forma yönlendirecektir.",
     "Katılım gönüllüdür; istediğiniz zaman gerekçe göstermeden ayrılabilirsiniz. Bazı sorular ruh hâlinizle ve günlük zorluklarınızla ilgilidir. Zorlandığınız günlerde size destek kaynaklarını hatırlatan bir e-posta gönderilebilir.",
-    "Yanıtlarınız adınızla değil bir kodla saklanır, yalnızca araştırma ekibi tarafından kullanılır ve toplu olarak raporlanır. Kimlik ve iletişim bilgileriniz ayrı tutulur, veri toplama bitince silinir. Araştırmada Samply (Almanya), Google ve GitHub hizmetleri kullanılır.",
+    "Yanıtlarınız adınızla değil bir kodla saklanır, yalnızca araştırma ekibi tarafından kullanılır ve toplu olarak raporlanır. Kimlik ve iletişim bilgileriniz ayrı tutulur, veri toplama bitip puanlar iletildikten sonra silinir. Araştırmada Samply (Almanya), Google ve GitHub hizmetleri kullanılır.",
     "İlave puan duyurusu yapılan bir derse kayıtlıysanız, katılımınızla orantılı olarak en fazla 9 puan alabilirsiniz.",
     "Bu araştırma Van Yüzüncü Yıl Üniversitesi Sosyal ve Beşeri Bilimleri Yayın Etik Kurulu tarafından onaylanmıştır. Sorularınız ve ayrılma talebiniz için: vanspag@gmail.com"
   ],
