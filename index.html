@@ -101,9 +101,9 @@ olay:()=>`<h1 tabindex="-1">Bugün yaşanan olaylar</h1>`+OLAY.map((d,i)=>soru('
 uc:()=>`<h1 tabindex="-1">Bugünkü zamanın</h1><div class="box"><p>${ACIKLAMA}</p></div><h2>Bugün ne ölçüde…</h2>`+UC.map((d,i)=>soru('uc'+(i+1),d,bes,['Hiç','Çok fazla'])).join(''),
 bos:()=>`<h1 tabindex="-1">Bugünkü zamanın</h1>`+(hepsiHic()?'':soru('kimle','Bu zamanı ya da zamanları yalnız mı, başkalarıyla mı geçirdin?',[['yalniz','Yalnız'],['baskalari','Başkalarıyla'],['ikisi','İkisi de']]))+`<fieldset data-k="saat" id="s-saat"><legend>Bugün yaklaşık kaç saat boş zamanın oldu?</legend><div class="step"><button id="eksi" aria-label="Yarım saat azalt">−</button><output id="saat" aria-live="polite"></output><button id="arti" aria-label="Yarım saat artır">+</button></div><p class="dim" style="margin:14px 0 0;font-size:15px">Her dokunuş yarım saattir. Hiç boş zamanın olmadıysa − düğmesine bir kez dokun (0 saat).</p><p class="m">${BOS_UYARI}</p></fieldset>`,
 geri:()=>`<h1 tabindex="-1">Form hakkında görüşün</h1>`+GERI.map((d,i)=>`<fieldset><legend><label for="geri${i+1}">${d}</label></legend><textarea id="geri${i+1}">${esc(S.y['geri'+(i+1)]||'')}</textarea></fieldset>`).join(''),
-son:()=>`<h1 tabindex="-1">Teşekkürler, bugünkü formun kaydedildi.</h1>`+DESTEK('Yanıtların','istersen','arayabilirsin')};
+son:()=>`<h1 tabindex="-1">Teşekkürler, bugünkü formun kaydedildi.</h1>`+DESTEK('Yanıtların','istersen','üniversitenin psikolojik danışma birimine başvurabilirsin','arayabilirsin')};
 
-const DESTEK=(yanit,ister,ara)=>`<p>${yanit} araştırma sonunda toplu olarak değerlendirilir.</p><p>Biriyle konuşmak ${ister} Van YYÜ PDR Merkezi öğrencilere ücretsiz destek sunar: <a href="tel:+904322251701">0432 225 17 01</a> · <a href="tel:4445065">444 50 65</a> (dahili 23527, 23528). Acil durumlarda <a href="tel:112">112</a>’yi ${ara}.</p>`;
+const DESTEK=(yanit,ister,uni,ara)=>`<p>${yanit} araştırma sonunda toplu olarak değerlendirilir.</p><p>Biriyle konuşmak ${ister} ${uni}. Van YYÜ öğrencileri için PDR Merkezi: <a href="tel:+904322251701">0432 225 17 01</a> · <a href="tel:4445065">444 50 65</a> (dahili 23527, 23528). Acil durumlarda <a href="tel:112">112</a>’yi ${ara}.</p>`;
 const metinle=s=>esc(s).replace(/\[[^\]]+\]/g,'<mark>$&</mark>');
 // Liste, sayı ve yazı soruları
 const alan=q=>{
@@ -121,7 +121,7 @@ bGiris:()=>`<h1 tabindex="-1">Başlangıç anketi</h1><p>Yaklaşık 15 dakika s�
 hakkinda:()=>`<h1 tabindex="-1">Hakkınızda</h1>`+HAKKINDA.map(alan).join(''),
 kayip:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+alan(KAYIP[0]),
 kayip2:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+KAYIP.slice(1).map(alan).join(''),
-bSon:()=>`<h1 tabindex="-1">Teşekkürler, başlangıç anketiniz kaydedildi.</h1>`+(SAMPLY?SAMPLY_ADIM():'<p>İlk akşam formu yarın saat 20.00’de gelecek.</p>')+DESTEK('Yanıtlarınız','isterseniz','arayabilirsiniz')});
+bSon:()=>`<h1 tabindex="-1">Teşekkürler, başlangıç anketiniz kaydedildi.</h1>`+(SAMPLY?SAMPLY_ADIM():'<p>İlk akşam formu yarın saat 20.00’de gelecek.</p>')+DESTEK('Yanıtlarınız','isterseniz','üniversitenizin psikolojik danışma birimine başvurabilirsiniz','arayabilirsiniz')});
 OLCEK_SAYFA.forEach(([o,n])=>CIZ[o.on+'-'+n]=()=>{const b=n*o.sayfada,m=o.maddeler.slice(b,b+o.sayfada),sinif=o.uclar?'':o.secenek[0][2]===undefined?' l':o.secenek.length>4?' k':'';
   return `<h1 tabindex="-1">Bölüm ${OLCEKLER.indexOf(o)+2} / ${OLCEKLER.length+2}</h1>${o.yonerge?`<p>${esc(o.yonerge)}</p>`:''}<p class="dim">Soru ${b+1}–${b+m.length} / ${o.maddeler.length}</p>`+m.map((d,i)=>soru(o.on+(b+i+1),b+i+1+'. '+esc(d),o.secenek,o.uclar,sinif)).join('')});
 // Araştırmacı denemesi: ?deneme=kayit, ?deneme=aksam, ?deneme=aksam7; &gez=1 kaydetmeden gezdirir
