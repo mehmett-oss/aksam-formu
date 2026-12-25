@@ -51,6 +51,7 @@ a{color:var(--main)}
 input[type=text],input[type=email]{display:block;width:100%;min-height:52px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:inherit;font:inherit}
 .miss input{border-color:var(--warn)}.kisa{display:flex;align-items:center;gap:10px}.kisa input{width:110px!important}
 .onay{display:flex;gap:12px;align-items:flex-start;cursor:pointer}.onay input{flex:none;width:26px;height:26px;margin:0;accent-color:var(--main)}
+details{background:var(--soft);border-radius:12px;padding:0 16px;margin:0 0 16px}summary{padding:12px 0;font-weight:600;color:var(--main);cursor:pointer}details p{margin:0;padding:0 0 14px}
 mark{background:var(--strip);color:inherit;padding:0 3px}
 .kart{display:block;border:2px solid var(--main);border-radius:12px;padding:14px 16px;margin:0 0 10px;text-decoration:none;color:inherit}.kart b{display:block;color:var(--main);font-size:18px}
 .dug{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--main);color:var(--on);font-weight:600;text-decoration:none;padding:0 20px;margin-top:20px}
@@ -68,7 +69,7 @@ const GEZ=P.deneme&&Q.get('gez')==='1'; // sorular boş geçilebilir, hiçbir ş
 const MENU=D==='1'&&!P.k&&!Q.get('g')&&!Q.get('f');
 // Çerez gönderilmez (credentials: omit); böylece telefondaki Google hesapları formu etkilemez.
 const iste=async g=>{const r=await fetch(ADRES,{method:'POST',credentials:'omit',body:JSON.stringify(g)});const c=await r.json();if(c.hata)throw new Error(c.hata);return c};
-const S={gun:P.g,sayfa:SIZ?'onam':'giris',y:{},t0:0};
+const S={gun:P.g,sayfa:SIZ?'onam':GEZ&&Q.get('sayfa')==='geri'?'geri':'giris',y:{},t0:0};
 const GID=Array.from({length:24},()=>Math.floor(Math.random()*36).toString(36)).join('');
 const app=document.getElementById('app'),$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -88,7 +89,7 @@ const CIZ={
 giris:()=>`<h1 tabindex="-1">Bugün senin için nasıl geçti?</h1><p>Sorular yalnızca bugünü soruyor. Doğru ya da yanlış yanıt yok; aklına ilk gelen yeterli.</p>`,
 duygu:()=>`<h1 tabindex="-1">Bugünkü duygular</h1><p>Bugün kendini ne ölçüde … hissettin?</p>`+DUYGU.map((d,i)=>soru('duygu'+(i+1),d,DERECE.map((l,j)=>[String(j+1),j+1,l]))).join(''),
 olay:()=>`<h1 tabindex="-1">Bugün yaşanan olaylar</h1>`+OLAY.map((d,i)=>soru('olay'+(i+1),d,[['evet','Evet'],['hayir','Hayır']])).join(''),
-uc:()=>`<h1 tabindex="-1">Bugünkü zamanın</h1><div class="box"><p>Bazı zamanları kendimize ait hisseder, kendimizden bir parça gibi yaşar ya da kendimize ayırırız. Bu uzun bir süre de olabilir, kısacık bir an da. Tek başınayken, başkalarıyla, derste ya da işte yaşanabilir. Bugün aklına gelen geçmiş bir zaman ya da geleceğe dair bir düşünce de olabilir.</p></div><h2>Bugün ne ölçüde…</h2>`+UC.map((d,i)=>soru('uc'+(i+1),d,bes,['Hiç','Çok fazla'])).join(''),
+uc:()=>`<h1 tabindex="-1">Bugünkü zamanın</h1><div class="box"><p>${ACIKLAMA}</p></div><h2>Bugün ne ölçüde…</h2>`+UC.map((d,i)=>soru('uc'+(i+1),d,bes,['Hiç','Çok fazla'])).join(''),
 bos:()=>`<h1 tabindex="-1">Bugünkü zamanın</h1>`+(hepsiHic()?'':soru('kimle','Bu zamanı ya da zamanları yalnız mı, başkalarıyla mı geçirdin?',[['yalniz','Yalnız'],['baskalari','Başkalarıyla'],['ikisi','İkisi de']]))+`<fieldset data-k="saat" id="s-saat"><legend>Bugün yaklaşık kaç saat boş zamanın oldu?</legend><div class="step"><button id="eksi" aria-label="Yarım saat azalt">−</button><output id="saat" aria-live="polite"></output><button id="arti" aria-label="Yarım saat artır">+</button></div><p class="dim" style="margin:14px 0 0;font-size:15px">Her dokunuş yarım saattir. Hiç boş zamanın olmadıysa − düğmesine bir kez dokun (0 saat).</p><p class="m">${BOS_UYARI}</p></fieldset>`,
 geri:()=>`<h1 tabindex="-1">Form hakkında görüşün</h1>`+GERI.map((d,i)=>`<fieldset><legend><label for="geri${i+1}">${d}</label></legend><textarea id="geri${i+1}">${esc(S.y['geri'+(i+1)]||'')}</textarea></fieldset>`).join(''),
 son:()=>`<h1 tabindex="-1">Teşekkürler, bugünkü formun kaydedildi.</h1><p>Yanıtlarını anlık olarak izlemiyoruz. Zor bir an yaşıyorsan ve acil yardıma ihtiyacın varsa <a href="tel:112">112</a>’yi arayabilirsin.</p><div class="box"><h2 style="margin-top:0">Destek kaynakları</h2><p><strong>Van YYÜ PDR Merkezi</strong> (öğrencilere ücretsiz psikolojik destek)</p><p>Eğitim Fakültesi arkası, Zeve Kampüsü, Van</p><p>Telefon: <a href="tel:+904322251701">0432 225 17 01</a> ve <a href="tel:4445065">444 50 65</a> (dahili 23527, 23528)</p></div>`};
@@ -114,13 +115,13 @@ OLCEK_SAYFA.forEach(([o,n])=>CIZ[o.on+'-'+n]=()=>{const b=n*o.sayfada,m=o.maddel
 // Araştırmacı denemesi: ?deneme=kayit, ?deneme=aksam, ?deneme=aksam7; &gez=1 kaydetmeden gezdirir
 const DENEME=SIZ?'kayit':P.g===7?'aksam7':'aksam';
 const adres=(d,gez)=>`?deneme=${d}${gez?'&gez=1':''}`;
-const sonraki=()=>P.deneme&&DENEME==='aksam'?`<a class="dug" href="${adres('aksam7',GEZ)}">7. akşamın formunu gör</a>`:'';
+const sonraki=()=>P.deneme&&DENEME==='aksam'?`<div class="box" style="margin-top:28px"><p><strong>Yalnızca araştırmacılar için.</strong> Katılımcı bu kutuyu görmez. 7. akşam aynı formun sonuna görüş soruları eklenir.</p><a class="dug" href="${adres('aksam7',true)}&sayfa=geri">Görüş sorularına bak</a></div>`:'';
 function menu(){
   const kart=(d,b,m)=>`<a class="kart" href="${adres(d)}"><b>${b}</b>${m}</a>`;
   $('bar').hidden=true;
   app.innerHTML='<h1>Pilot formları</h1><p>Araştırmacılar için deneme sayfası.</p>'+kart('kayit','Kayıt formu','Onam, iletişim bilgileri ve başlangıç anketi; bir kez, yaklaşık 20 dakika')+kart('aksam','Akşam formu','Yedi akşam boyunca her akşam, yaklaşık 7–8 dakika');
 }
-[0,1,2,3].forEach(n=>CIZ['m'+n]=()=>`<h1 tabindex="-1">Bu zamanları nasıl yaşadın?</h1>${n?'':'<p>Aşağıdaki ifadeleri bugün kendine ait hissettiğin, kendinden bir parça hissettiğin ya da kendine ayırdığın zamanları düşünerek değerlendir.</p>'}<p class="dim">İfade ${n*7+1}–${n*7+7} / 28</p>`+MADDE.slice(n*7,n*7+7).map((d,i)=>soru('zko'+(n*7+i+1),d,bes,KATIL)).join(''));
+[0,1,2,3].forEach(n=>CIZ['m'+n]=()=>`<h1 tabindex="-1">Bu zamanları nasıl yaşadın?</h1><p>Aşağıdaki ifadeleri bugün kendine ait hissettiğin, kendinden bir parça hissettiğin ya da kendine ayırdığın zamanları düşünerek değerlendir.</p><details><summary>Bu zamanlar ne demekti?</summary><p>${ACIKLAMA}</p></details><p class="dim">İfade ${n*7+1}–${n*7+7} / 28</p>`+MADDE.slice(n*7,n*7+7).map((d,i)=>soru('zko'+(n*7+i+1),d,bes,KATIL)).join(''));
 
 function saatYaz(){const o=$('saat');if(!o)return;o.textContent=saat(S.y.saat);o.className=S.y.saat===undefined?'no':''}
 function ciz(odak){
