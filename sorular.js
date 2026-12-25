@@ -71,7 +71,8 @@ const GERI=[
   '“Bugün yaşanan olaylar” bölümünde anlamadığın ya da nasıl yanıtlayacağından emin olamadığın bir soru oldu mu? Olduysa hangisi ve neden?',
   '“Kendine ait hissettiğin”, “kendinden bir parça hissettiğin” ve “kendine ayırdığın” zamanlardan ne anladın? Kendi sözlerinle kısaca açıklar mısın? Baştaki açıklama yeterince anlaşılır mıydı?',
   'Zamanla ilgili ifadelerden anlamadığın ya da bugüne uymayan bir ifade oldu mu? Olduysa hangisi?',
-  'Formu doldurmak genellikle kaç dakikanı aldı? Formda seni yoran ya da değiştirilmesini önerdiğin bir şey var mı?'
+  'Formu doldurmak genellikle kaç dakikanı aldı? Formda seni yoran ya da değiştirilmesini önerdiğin bir şey var mı?',
+  'Forma başlamak istemediğin ya da ertelediğin bir akşam oldu mu? Olduysa neden?'
 ];
 
 // ---------- Onam ve iletişim formu (Ek 1, pilot sürümü) ----------
