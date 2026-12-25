@@ -83,7 +83,7 @@ const ONAM={
   metin:[
     "Bu araştırma, üniversite öğrencilerinin zamanlarını nasıl yaşadıklarının günlük duygu ve stresle ilişkisini inceliyor. Önce yaklaşık 15 dakikalık bir başlangıç anketi dolduracaksınız. Ertesi akşamdan başlayarak 7 akşam saat 20.00’de Samply uygulamasından gelen bir bildirim, sizi yaklaşık 5 dakikalık bir forma yönlendirecektir.",
     "Katılım gönüllüdür; istediğiniz zaman gerekçe göstermeden ayrılabilirsiniz. Bazı sorular ruh hâlinizle ve günlük zorluklarınızla ilgilidir. Zorlandığınız günlerde size destek kaynaklarını hatırlatan bir e-posta gönderilebilir.",
-    "Yanıtlarınız adınızla değil bir kodla saklanır, yalnızca araştırma ekibi tarafından kullanılır ve toplu olarak raporlanır. Kimlik ve iletişim bilgileriniz ayrı tutulur, veri toplama bitince silinir. Araştırmada yurt dışı merkezli Samply (Almanya), Google ve GitHub hizmetleri kullanılır.",
+    "Yanıtlarınız adınızla değil bir kodla saklanır, yalnızca araştırma ekibi tarafından kullanılır ve toplu olarak raporlanır. Kimlik ve iletişim bilgileriniz ayrı tutulur, veri toplama bitince silinir. Araştırmada Samply (Almanya), Google ve GitHub hizmetleri kullanılır.",
     "İlave puan duyurusu yapılan bir derse kayıtlıysanız, katılımınızla orantılı olarak en fazla 9 puan alabilirsiniz.",
     "Bu araştırma Van Yüzüncü Yıl Üniversitesi Sosyal ve Beşeri Bilimleri Yayın Etik Kurulu tarafından onaylanmıştır. Sorularınız ve ayrılma talebiniz için: vanspag@gmail.com"
   ],
@@ -94,11 +94,7 @@ const ONAM={
     // "Verilerimin Samply (Almanya), Google ve GitHub hizmetleri aracılığıyla yurt dışında da işlenmesini kabul ediyorum."
   ],
   iletisim:"Yanıtlarınızdan ayrı saklanır.",
-  alanlar:[["ad","Ad-soyad"],["ogrno","Öğrenci numarası (yalnızca ilave puan alacaksanız)"],["eposta","E-posta"]],
-  istekler:[
-    "Çalışma sonunda kendi günlerime ilişkin kişisel özeti ve genel sonuçları e-postayla almak istiyorum.",
-    "Katılım belgesi istiyorum."
-  ]
+  alanlar:[["ad","Ad-soyad"],["ogrno","Öğrenci numarası (yalnızca ilave puan alacaksanız)"],["eposta","E-posta"]]
 };
 
 // ---------- Başlangıç anketi (Ek 2) ----------
@@ -107,6 +103,7 @@ const ONAM={
 const HAKKINDA=[
   {k:"yas",metin:"Yaşınız",tur:"sayi",enAz:18,enCok:99},
   {k:"cinsiyet",metin:"Cinsiyetiniz",tur:"liste",secenek:[["kadin","Kadın"],["erkek","Erkek"],["belirtmedi","Belirtmek istemiyorum"]]},
+  {k:"universite",metin:"Üniversiteniz",tur:"yazi"},
   {k:"bolum",metin:"Bölümünüz",tur:"yazi"},
   {k:"sinif",metin:"Sınıfınız",tur:"liste",secenek:[["hazirlik","Hazırlık"],["1","1"],["2","2"],["3","3"],["4","4"],["diger","Diğer"]]},
   {k:"calisma",metin:"Çalışma durumunuz",tur:"liste",secenek:[["yok","Çalışmıyorum"],["yari","Yarı zamanlı çalışıyorum"],["tam","Tam zamanlı çalışıyorum"]]},
