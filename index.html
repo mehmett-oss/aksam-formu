@@ -65,11 +65,17 @@ const ADRES='https://script.google.com/macros/s/AKfycbx2Dvf01pVnF8wAoMBC6gqe6kPf
 // Katılımcı kodu # işaretinden sonra gelir; bu bölüm sunucuya (GitHub) gönderilmez: …/aksam-formu/#k=%SAMPLY_ID%&m=%MESSAGE_ID%&t=%TIMESTAMP_SENT%
 const Q=new URLSearchParams(location.search.slice(1)+'&'+location.hash.slice(1)),D=Q.get('deneme'),P={k:Q.get('k')||'',m:Q.get('m')||'',t:Q.get('t')||'',g:Q.get('g')==='7'||D==='aksam7'?7:1,deneme:['1','kayit','aksam','aksam7'].includes(D),f:D==='kayit'||['onam','baslangic'].includes(Q.get('f'))?'baslangic':'aksam'};
 const SIZ=P.f==='baslangic'; // kayıt formu: onam, iletişim ve başlangıç anketi "siz", akşam formu "sen" diliyle
+// Samply'ye kodla katılma denemesi (&samply=1): sayfa rastgele kod üretir; başlangıç anketi ve akşam formları bu kodla kaydolur
+const SAMPLY=SIZ&&P.deneme&&Q.get('samply')==='1'?'6b2ec8fcb73bab7dc05ac992':'';
+if(SAMPLY&&!P.k){
+  try{P.k=localStorage.getItem('kayitKodu')||''}catch(e){}
+  if(!P.k){P.k=Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>(b%36).toString(36)).join('');try{localStorage.setItem('kayitKodu',P.k)}catch(e){}}
+}
 const GEZ=P.deneme&&Q.get('gez')==='1'; // sorular boş geçilebilir, hiçbir şey gönderilmez
 const MENU=D==='1'&&!P.k&&!Q.get('g')&&!Q.get('f');
 // Çerez gönderilmez (credentials: omit); böylece telefondaki Google hesapları formu etkilemez.
 const iste=async g=>{const r=await fetch(ADRES,{method:'POST',credentials:'omit',body:JSON.stringify(g)});const c=await r.json();if(c.hata)throw new Error(c.hata);return c};
-const S={gun:P.g,sayfa:SIZ?'onam':GEZ&&Q.get('sayfa')==='geri'?'geri':'giris',y:{},t0:0};
+const S={gun:P.g,sayfa:SIZ?(GEZ&&Q.get('sayfa')==='son'?'bSon':'onam'):GEZ&&Q.get('sayfa')==='geri'?'geri':'giris',y:{},t0:0};
 const GID=Array.from({length:24},()=>Math.floor(Math.random()*36).toString(36)).join('');
 const app=document.getElementById('app'),$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -102,6 +108,7 @@ const alan=q=>{
   const v=esc(S.y[q.k]??'');
   return `<fieldset ${q.istege?'data-istege':'data-k'}="${q.k}" id="s-${q.k}"><legend><label for="${q.k}">${q.metin}</label></legend><div${q.tur==='sayi'?' class="kisa"':''}><input type="text" id="${q.k}" value="${v}" autocomplete="off" ${q.tur==='sayi'?`inputmode="numeric" maxlength="2" style="flex:none" data-az="${q.enAz}" data-cok="${q.enCok}"`:'maxlength="100"'}>${q.birim||''}</div><p class="m">${q.tur==='sayi'?`${q.enAz} ile ${q.enCok} arasında bir sayı yazınız.`:BOS_UYARI}</p></fieldset>`};
 const onayKutu=(k,metin,uyari)=>`<fieldset ${uyari?'data-k':'data-istege'}="${k}"><label class="onay"><input type="checkbox" id="${k}"${S.y[k]?' checked':''}><span>${metin}</span></label>${uyari?'<p class="m">Devam etmek için bu onay gereklidir. Katılmak istemiyorsanız sayfayı kapatabilirsiniz.</p>':''}</fieldset>`;
+const SAMPLY_ADIM=()=>`<h2>Son adım: Samply’ye katılın</h2><p>Akşam bildirimleri bu uygulamadan gelir.</p><ol><li>Samply Research uygulamasını kurun: <a href="https://apps.apple.com/app/samply-research/id1511062019">iPhone</a> · <a href="https://play.google.com/store/apps/details?id=org.js.samply">Android</a></li><li>Uygulamayı açıp e-postanızla kaydolun ve bildirimlere izin verin.</li><li>Bu sayfaya dönüp aşağıdaki düğmeye dokunun. Kodunuz hazır gelir, yalnızca onaylayın.</li></ol><a class="dug" style="margin-bottom:28px" href="samply://--/study?id=${SAMPLY}&code=${P.k}">Samply’de katıl</a>`;
 Object.assign(CIZ,{
 onam:()=>`<h1 tabindex="-1">Bilgilendirilmiş onam formu</h1><p><strong>Araştırmanın adı:</strong> ${esc(ONAM.arastirma)}</p><p><strong>Araştırmacılar:</strong> ${esc(ONAM.arastirmacilar)}</p><p>Sayın Katılımcı,</p>${ONAM.metin.map(p=>`<p>${metinle(p)}</p>`).join('')}${ONAM.onaylar.map((d,i)=>onayKutu('onay'+(i+1),d,true)).join('')}`,
 iletisim:()=>`<h1 tabindex="-1">İletişim bilgileri</h1><p>${ONAM.iletisim}</p><div class="box"><p>Bu bir deneme. Buraya yazdıklarınız kaydedilmez ve hiçbir yere gönderilmez; alanları boş da bırakabilirsiniz.</p></div>${ONAM.alanlar.map(([k,d])=>`<fieldset><legend><label for="${k}">${d}</label></legend><input type="${k==='eposta'?'email':'text'}" id="${k}" value="${esc(S.y[k]||'')}" autocomplete="off"></fieldset>`).join('')}${ONAM.istekler.map((d,i)=>onayKutu('istek'+(i+1),d)).join('')}`,
@@ -109,7 +116,7 @@ bGiris:()=>`<h1 tabindex="-1">Başlangıç anketi</h1><p>Yaklaşık 15 dakika s�
 hakkinda:()=>`<h1 tabindex="-1">Hakkınızda</h1>`+HAKKINDA.map(alan).join(''),
 kayip:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+alan(KAYIP[0]),
 kayip2:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+KAYIP.slice(1).map(alan).join(''),
-bSon:()=>`<h1 tabindex="-1">Teşekkürler, başlangıç anketiniz kaydedildi.</h1><p>İlk akşam formu yarın saat 20.00’de gelecek.</p>`+DESTEK()});
+bSon:()=>`<h1 tabindex="-1">Teşekkürler, başlangıç anketiniz kaydedildi.</h1><p>İlk akşam formu yarın saat 20.00’de gelecek.</p>`+(SAMPLY?SAMPLY_ADIM():'')+DESTEK()});
 OLCEK_SAYFA.forEach(([o,n])=>CIZ[o.on+'-'+n]=()=>{const b=n*o.sayfada,m=o.maddeler.slice(b,b+o.sayfada),sinif=o.uclar?'':o.secenek[0][2]===undefined?' l':o.secenek.length>4?' k':'';
   return `<h1 tabindex="-1">Bölüm ${OLCEKLER.indexOf(o)+2} / ${OLCEKLER.length+2}</h1>${o.yonerge?`<p>${esc(o.yonerge)}</p>`:''}<p class="dim">Soru ${b+1}–${b+m.length} / ${o.maddeler.length}</p>`+m.map((d,i)=>soru(o.on+(b+i+1),esc(d),o.secenek,o.uclar,sinif)).join('')});
 // Araştırmacı denemesi: ?deneme=kayit, ?deneme=aksam, ?deneme=aksam7; &gez=1 kaydetmeden gezdirir
@@ -170,7 +177,9 @@ $('seritBag').innerHTML=`<a href="${adres(DENEME,!GEZ)}">${GEZ?'Kaydederek doldu
 const mesaj=(b,m,d)=>{$('bar').hidden=true;app.innerHTML=`<h1>${b}</h1><p>${m}</p>`+(d?'<nav><button class="go" id="yenile">Yeniden dene</button></nav>':'')};
 function basla(){
   app.innerHTML='<p class="dim" role="status">Form açılıyor…</p>';
-  iste({islem:'durum',p:P}).then(({durum})=>{if(durum==='acik'){$('bar').hidden=false;ciz(false)}else mesaj(...KAPALI[durum])},
+  // Google bazen geç yanıt verir: 12 saniyede yanıt gelmezse bir kez daha sorulur
+  const sor=()=>Promise.race([iste({islem:'durum',p:P}),new Promise((_,x)=>setTimeout(()=>x(new Error('gec')),12000))]);
+  sor().catch(sor).then(({durum})=>{if(durum==='acik'){$('bar').hidden=false;ciz(false)}else mesaj(...KAPALI[durum])},
     ()=>mesaj('Form açılamadı','İnternet bağlantını kontrol edip yeniden dene.',true));
 }
 app.addEventListener('click',e=>{if(e.target.id==='yenile')basla()});
