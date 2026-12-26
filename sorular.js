@@ -91,7 +91,7 @@ const ONAM={
     "Bu araştırma Van Yüzüncü Yıl Üniversitesi Sosyal ve Beşeri Bilimleri Yayın Etik Kurulu tarafından onaylanmıştır. Sorularınız ve ayrılma talebiniz için: vanspag@gmail.com"
   ],
   onaylar:[
-    "18 yaşından büyüğüm, bilgileri okudum ve gönüllü olarak katılıyorum."
+    "18 yaşımı doldurdum, bilgileri okudum ve gönüllü olarak katılıyorum."
     // KVKK birimi isterse yukarıdaki satırın sonuna virgül koyup şu iki kutuyu açın:
     // "Ruh sağlığıma ilişkin yanıtlarımın bu araştırma için işlenmesini kabul ediyorum.",
     // "Verilerimin Samply (Almanya), Google ve GitHub hizmetleri aracılığıyla yurt dışında da işlenmesini kabul ediyorum."
