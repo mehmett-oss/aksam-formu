@@ -78,8 +78,27 @@ const GEZ=P.deneme&&Q.get('gez')==='1'; // sorular boş geçilebilir, hiçbir ş
 const MENU=D==='1'&&!P.k&&!Q.get('g')&&!Q.get('f');
 // Çerez gönderilmez (credentials: omit); böylece telefondaki Google hesapları formu etkilemez.
 const iste=async g=>{const r=await fetch(ADRES,{method:'POST',credentials:'omit',body:JSON.stringify(g)});const c=await r.json();if(c.hata)throw new Error(c.hata);return c};
-const S={gun:P.g,sayfa:SIZ?(GEZ&&Q.get('sayfa')==='son'||!GEZ&&SAMPLY&&BITTI()?'bSon':'onam'):GEZ&&Q.get('sayfa')==='geri'?'geri':'giris',y:{},t0:0};
-const GID=Array.from({length:24},()=>Math.floor(Math.random()*36).toString(36)).join('');
+const S={gun:P.g,sayfa:SIZ?(GEZ&&Q.get('sayfa')==='son'||!GEZ&&SAMPLY&&BITTI()?'bSon':'onam'):GEZ&&Q.get('sayfa')==='geri'?'geri':'giris',y:{},t0:0,gecen:0,bitti:false};
+let GID=Array.from({length:24},()=>Math.floor(Math.random()*36).toString(36)).join('');
+// Yarım kalan yanıtlar yalnızca bu telefonda, gönderilene kadar durur; akşam formununkiler ertesi güne taşınmaz
+const GUN=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Istanbul'}).format(new Date((+P.t||Date.now())-5*36e5));
+const YARIM=SIZ?'yarim-kayit':`yarim-aksam-${GUN}-${P.k||'deneme'}-${P.g}`;
+const sure=()=>S.gecen+(S.t0?Date.now()-S.t0:0);
+function sakla(){if(GEZ||S.bitti||!S.acik)return;try{localStorage.setItem(YARIM,JSON.stringify({y:S.y,sayfa:S.sayfa,gecen:sure(),id:GID,z:Date.now()}))}catch(e){}}
+function yarimSil(){try{localStorage.removeItem(YARIM)}catch(e){}}
+function yarimAc(){
+  if(GEZ||S.sayfa==='bSon')return;
+  try{
+    for(const a of Object.keys(localStorage).filter(a=>a.startsWith('yarim-'))){
+      if(a.startsWith('yarim-aksam-')&&!a.startsWith('yarim-aksam-'+GUN)||Date.now()-JSON.parse(localStorage.getItem(a)).z>7*864e5)localStorage.removeItem(a);
+    }
+    const d=JSON.parse(localStorage.getItem(YARIM));
+    if(!d)return;
+    S.y=d.y;
+    if(yol().slice(0,-1).includes(d.sayfa))S.sayfa=d.sayfa;
+    GID=d.id;S.gecen=d.gecen;if(d.gecen)S.t0=Date.now();
+  }catch(e){}
+}
 const app=document.getElementById('app'),$=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const BOS_UYARI=SIZ?'Bu soruyu yanıtlamadınız.':'Bu soruyu yanıtlamadın.';
@@ -99,7 +118,7 @@ giris:()=>`<h1 tabindex="-1">Bugün senin için nasıl geçti?</h1><p>Sorular ya
 duygu:()=>`<h1 tabindex="-1">Bugünkü duygular</h1><p>Bugün kendini ne ölçüde … hissettin?</p>`+DUYGU.map((d,i)=>soru('duygu'+(i+1),d,DERECE.map((l,j)=>[String(j+1),j+1,l]))).join(''),
 olay:()=>`<h1 tabindex="-1">Bugün yaşanan olaylar</h1>`+OLAY.map((d,i)=>soru('olay'+(i+1),d,[['evet','Evet'],['hayir','Hayır']])).join(''),
 uc:()=>`<h1 tabindex="-1">Bugünkü zamanın</h1><div class="box"><p>${ACIKLAMA}</p></div><h2>Bugün ne ölçüde…</h2>`+UC.map((d,i)=>soru('uc'+(i+1),d,bes,['Hiç','Çok fazla'])).join(''),
-bos:()=>`<h1 tabindex="-1">Bugünkü zamanın</h1>`+(hepsiHic()?'':soru('kimle','Bu zamanı ya da zamanları yalnız mı, başkalarıyla mı geçirdin?',[['yalniz','Yalnız'],['baskalari','Başkalarıyla'],['ikisi','İkisi de']]))+`<fieldset data-k="saat" id="s-saat"><legend>Bugün yaklaşık kaç saat boş zamanın oldu?</legend><div class="step"><button id="eksi" aria-label="Yarım saat azalt">−</button><output id="saat" aria-live="polite"></output><button id="arti" aria-label="Yarım saat artır">+</button></div><p class="dim" style="margin:14px 0 0;font-size:15px">Her dokunuş yarım saattir. Hiç boş zamanın olmadıysa − düğmesine bir kez dokun (0 saat).</p><p class="m">${BOS_UYARI}</p></fieldset>`,
+bos:()=>`<h1 tabindex="-1">Boş zaman</h1><fieldset data-k="saat" id="s-saat"><legend>Bugün yaklaşık kaç saat boş zamanın oldu?</legend><div class="step"><button id="eksi" aria-label="Yarım saat azalt">−</button><output id="saat" aria-live="polite"></output><button id="arti" aria-label="Yarım saat artır">+</button></div><p class="dim" style="margin:14px 0 0;font-size:15px">Her dokunuş yarım saattir. Hiç boş zamanın olmadıysa − düğmesine bir kez dokun (0 saat).</p><p class="m">${BOS_UYARI}</p></fieldset>`,
 geri:()=>`<h1 tabindex="-1">Form hakkında görüşün</h1>`+GERI.map((d,i)=>`<fieldset><legend><label for="geri${i+1}">${d}</label></legend><textarea id="geri${i+1}">${esc(S.y['geri'+(i+1)]||'')}</textarea></fieldset>`).join(''),
 son:()=>`<h1 tabindex="-1">Teşekkürler, bugünkü formun kaydedildi.</h1>`+DESTEK('Yanıtların','istersen','üniversitenin psikolojik danışma birimine başvurabilirsin','arayabilirsin')};
 
@@ -113,17 +132,17 @@ const alan=q=>{
 const onayKutu=(k,metin,uyari)=>`<fieldset ${uyari?'data-k':'data-istege'}="${k}"><label class="onay"><input type="checkbox" id="${k}"${S.y[k]?' checked':''}><span>${metin}</span></label>${uyari?'<p class="m">Devam etmek için bu onay gereklidir. Katılmak istemiyorsanız sayfayı kapatabilirsiniz.</p>':''}</fieldset>`;
 const MAGAZA={ios:'https://apps.apple.com/app/samply-research/id1511062019',android:'https://play.google.com/store/apps/details?id=org.js.samply'};
 const TEL=/Android/i.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1?'ios':'';
-const SAMPLY_ADIM=()=>`<h2>Akşam bildirimleri</h2><p>Bildirimler ücretsiz Samply uygulamasından gelir. Kurulum yaklaşık 30 saniye sürer.</p><ol class="adim"><li>Uygulamayı indirin.${(TEL?[TEL]:['ios','android']).map(t=>`<a class="dug cizgi" href="${MAGAZA[t]}">Samply’yi indir${TEL?'':t==='ios'?' (iPhone)':' (Android)'}</a>`).join('')}</li><li>Uygulamayı açın, e-postanız ve bir parolayla üye olun, bildirimlere izin verin.</li><li>Bu sayfaya dönüp düğmeye dokunun.<a class="dug" id="katil" href="samply://--/study?id=${SAMPLY}&code=${P.k}">Samply’de katıl</a><p class="dim" id="acilmadi" role="status" hidden>Açılmadıysa önce ilk iki adımı tamamlayıp düğmeye yeniden dokunun.</p></li></ol><p>Hepsi bu. İlk bildiriminiz yarın saat 20.00’de gelecek.</p>`;
+const SAMPLY_ADIM=()=>`<h2>Akşam bildirimleri</h2><p>Bildirimler ücretsiz Samply uygulamasından gelir. Kurulum yaklaşık 30 saniye sürer.</p><ol class="adim"><li>Uygulamayı indirin.${(TEL?[TEL]:['ios','android']).map(t=>`<a class="dug cizgi" href="${MAGAZA[t]}">Samply’yi indir${TEL?'':t==='ios'?' (iPhone)':' (Android)'}</a>`).join('')}</li><li>Uygulamayı açın, e-postanız ve bir parolayla üye olun, bildirimlere izin verin.</li><li>Bu sayfaya dönüp düğmeye dokunun.<a class="dug" id="katil" href="samply://--/study?id=${SAMPLY}&code=${P.k}">Samply’de katıl</a><p class="dim" id="acilmadi" role="status" hidden>Açılmadıysa önce ilk iki adımı tamamlayıp düğmeye yeniden dokunun.</p></li></ol><p>Hepsi bu. İlk bildiriminiz, katıldığınız günün ertesi akşamı 20.00’de gelecek.</p>`;
 Object.assign(CIZ,{
 onam:()=>`<h1 tabindex="-1">Bilgilendirilmiş onam formu</h1>${TEL?'':'<div class="box"><p><strong>Bu sayfayı telefonunuzdan açın.</strong></p></div>'}<p><strong>Araştırmanın adı:</strong> ${esc(ONAM.arastirma)}</p><p><strong>Araştırmacılar:</strong> ${esc(ONAM.arastirmacilar)}</p><p>Sayın Katılımcı,</p>${ONAM.metin.map(p=>`<p>${metinle(p)}</p>`).join('')}${ONAM.onaylar.map((d,i)=>onayKutu('onay'+(i+1),d,true)).join('')}`,
-iletisim:()=>`<h1 tabindex="-1">İletişim bilgileri</h1><p>${ONAM.iletisim}</p><div class="box"><p>Bu bir deneme. Buraya yazdıklarınız kaydedilmez ve hiçbir yere gönderilmez; alanları boş da bırakabilirsiniz.</p></div>${ONAM.alanlar.map(([k,d])=>`<fieldset><legend><label for="${k}">${d}</label></legend><input type="${k==='eposta'?'email':'text'}" id="${k}" value="${esc(S.y[k]||'')}" autocomplete="off"></fieldset>`).join('')}`,
+iletisim:()=>`<h1 tabindex="-1">İletişim bilgileri</h1><p>${ONAM.iletisim}</p>${P.deneme?'<div class="box"><p>Bu bir deneme. Buraya yazdıklarınız hiçbir yere gönderilmez; alanları boş da bırakabilirsiniz.</p></div>':''}${ONAM.alanlar.map(([k,d])=>`<fieldset ${!P.deneme&&k!=='ogrno'?'data-k':'data-istege'}="${k}"><legend><label for="${k}">${d}</label></legend><input type="${k==='eposta'?'email':'text'}" id="${k}" value="${esc(S.y[k]||'')}" autocomplete="off"><p class="m">${k==='eposta'?'Geçerli bir e-posta adresi yazınız.':'Bu alanı doldurunuz.'}</p></fieldset>`).join('')}`,
 bGiris:()=>`<h1 tabindex="-1">Başlangıç anketi</h1><p>Yaklaşık 15 dakika sürer ve yalnızca bir kez doldurulur.</p>`,
 hakkinda:()=>`<h1 tabindex="-1">Hakkınızda</h1>`+HAKKINDA.map(alan).join(''),
 kayip:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+alan(KAYIP[0]),
 kayip2:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+KAYIP.slice(1).map(alan).join(''),
-bSon:()=>`<h1 tabindex="-1">${SAMPLY?'Anketiniz kaydedildi. Katılımınızın tamamlanması için bir adım kaldı.':'Teşekkürler, başlangıç anketiniz kaydedildi.'}</h1>`+(SAMPLY?SAMPLY_ADIM():'<p>İlk akşam formu yarın saat 20.00’de gelecek.</p>')+DESTEK('Yanıtlarınız','isterseniz','üniversitenizin psikolojik danışma birimine başvurabilirsiniz','arayabilirsiniz')});
+bSon:()=>`<h1 tabindex="-1">${SAMPLY?'Anketiniz kaydedildi. Katılımınızın tamamlanması için bir adım kaldı.':'Teşekkürler, başlangıç anketiniz kaydedildi.'}</h1>`+(SAMPLY?SAMPLY_ADIM():'<p>İlk akşam formu, katıldığınız günün ertesi akşamı 20.00’de gelecek.</p>')+DESTEK('Yanıtlarınız','isterseniz','üniversitenizin psikolojik danışma birimine başvurabilirsiniz','arayabilirsiniz')});
 OLCEK_SAYFA.forEach(([o,n])=>CIZ[o.on+'-'+n]=()=>{const b=n*o.sayfada,m=o.maddeler.slice(b,b+o.sayfada),sinif=o.uclar?'':o.secenek[0][2]===undefined?' l':o.secenek.length>4?' k':'';
-  return `<h1 tabindex="-1">Bölüm ${OLCEKLER.indexOf(o)+2} / ${OLCEKLER.length+2}</h1>${o.yonerge?`<p>${esc(o.yonerge)}</p>`:''}<p class="dim">Soru ${b+1}–${b+m.length} / ${o.maddeler.length}</p>`+m.map((d,i)=>soru(o.on+(b+i+1),b+i+1+'. '+esc(d),o.secenek,o.uclar,sinif)).join('')});
+  return `<h1 tabindex="-1">Başlangıç anketi</h1>${o.yonerge?`<p>${esc(o.yonerge)}</p>`:''}<p class="dim">Soru ${b+1}–${b+m.length} / ${o.maddeler.length}</p>`+m.map((d,i)=>soru(o.on+(b+i+1),b+i+1+'. '+esc(d),o.secenek,o.uclar,sinif)).join('')});
 // Araştırmacı denemesi: ?deneme=kayit, ?deneme=aksam, ?deneme=aksam7; &gez=1 kaydetmeden gezdirir
 const DENEME=SIZ?'kayit':P.g===7?'aksam7':'aksam';
 const adres=(d,gez)=>`?deneme=${d}${gez?'&gez=1':''}`;
@@ -133,7 +152,7 @@ function menu(){
   $('bar').hidden=true;
   app.innerHTML='<h1>Pilot formları</h1><p>Araştırmacılar için deneme sayfası.</p>'+kart('kayit','Kayıt formu','Onam, iletişim bilgileri ve başlangıç anketi; bir kez, yaklaşık 15 dakika')+kart('aksam','Akşam formu','Yedi akşam boyunca her akşam, yaklaşık 5 dakika');
 }
-[0,1,2,3].forEach(n=>CIZ['m'+n]=()=>`<h1 tabindex="-1">Bu zamanları nasıl yaşadın?</h1><p>Aşağıdaki ifadeleri bugün kendine ait hissettiğin, kendinden bir parça hissettiğin ya da kendine ayırdığın zamanları düşünerek değerlendir.</p><details><summary>Bu zamanlar ne demekti?</summary><p>${ACIKLAMA}</p></details><p class="dim">İfade ${n*7+1}–${n*7+7} / 28</p>`+MADDE.slice(n*7,n*7+7).map((d,i)=>soru('zko'+(n*7+i+1),n*7+i+1+'. '+d,bes,KATIL)).join(''));
+[0,1,2,3].forEach(n=>CIZ['m'+n]=()=>`<h1 tabindex="-1">Bu zamanları nasıl yaşadın?</h1><p>Aşağıdaki ifadeleri bugün kendine ait hissettiğin, kendinden bir parça hissettiğin ya da kendine ayırdığın zamanları düşünerek değerlendir.</p><details><summary>Bu zamanlar ne demekti?</summary><p>${ACIKLAMA}</p></details><p class="dim">İfade ${n*7+1}–${n*7+7} / 28</p>`+MADDE.slice(n*7,n*7+7).map((d,i)=>soru('zko'+(n*7+i+1),n*7+i+1+'. '+d,bes,KATIL)).join('')+(n===3?soru('kimle','Bu zamanı ya da zamanları yalnız mı, başkalarıyla mı geçirdin?',[['yalniz','Yalnız'],['baskalari','Başkalarıyla'],['ikisi','İkisi de']]):''));
 
 function saatYaz(){const o=$('saat');if(!o)return;o.textContent=saat(S.y.saat);o.className=S.y.saat===undefined?'no':''}
 // Gece yarısından sonra (Türkiye saati) "bugün" bildirimin geldiği gündür. Denemede &gece=1 notu her saatte gösterir.
@@ -145,35 +164,53 @@ function geceNotu(){
   return `<div class="box"><p><strong>Saat 00.00’ı geçti.</strong> “Bugün” derken bildirimin geldiği günü (${gun}) düşün.</p></div>`;
 }
 function ciz(odak){
+  if(!S.acik){S.acik=true;S.n=history.state&&history.state.n||0;history.replaceState({s:S.sayfa,n:S.n},'')}
   const p=yol(),i=p.indexOf(S.sayfa),son=i===p.length-1;
   document.querySelector('#bar i').style.width=100*i/(p.length-1)+'%';
   app.innerHTML=CIZ[S.sayfa]().replace('</h1>',()=>'</h1>'+geceNotu())+(son?sonraki():`<p class="hata" id="hata" role="alert" hidden></p><nav>${i?'<button id="geriye">Geri</button>':''}<button class="go" id="ileri">${['giris','bGiris'].includes(S.sayfa)?'Başla':i===p.length-2?'Gönder':'İleri'}</button></nav>`);
   saatYaz();
   if(odak){scrollTo(0,0);app.querySelector('h1').focus({preventScroll:true})}
 }
-function git(d){const p=yol();if(!S.t0&&['giris','bGiris'].includes(S.sayfa))S.t0=Date.now();S.sayfa=p[p.indexOf(S.sayfa)+d];ciz(true)}
+function git(d){const p=yol();if(!S.t0&&['giris','bGiris'].includes(S.sayfa))S.t0=Date.now();S.sayfa=p[p.indexOf(S.sayfa)+d];
+  if(d>0){S.n++;history.pushState({s:S.sayfa,n:S.n},'')}else history.replaceState({s:S.sayfa,n:S.n},'');
+  ciz(true);sakla()}
+// Telefonun geri tuşu bir önceki sayfaya döner; gönderildikten sonra forma dönmez
+const geriDon=()=>history.state&&history.state.n>0&&S.n>0?history.back():git(-1);
+addEventListener('popstate',e=>{
+  if(!e.state||!S.acik)return;
+  if(S.gidiyor){if(e.state.n!==S.n)history.go(S.n-e.state.n);return}
+  if(S.bitti)return history.go(-(e.state.n+1));
+  if(e.state.n>S.n&&eksikler().length)return history.back();
+  S.n=e.state.n;
+  if(yol().includes(e.state.s)){S.sayfa=e.state.s;ciz(true);sakla()}
+});
 // Onaylar, ad, öğrenci numarası ve e-posta tabloya gönderilmez; iletişim tablosu henüz kurulmadı
 const ANKET=[...HAKKINDA,...KAYIP].map(q=>q.k).concat(OLCEKLER.flatMap(o=>o.maddeler.map((_,i)=>o.on+(i+1))));
 const yanitlar=()=>SIZ?Object.fromEntries(ANKET.filter(k=>k in S.y).map(k=>[k,S.y[k]])):S.y;
 function gonder(){
   if(GEZ)return git(1);
   const dugme=app.querySelectorAll('nav button'),h=$('hata');
-  dugme.forEach(b=>b.disabled=true);$('ileri').textContent='Gönderiliyor…';h.hidden=true;
-  iste({islem:'kaydet',p:P,y:yanitlar(),id:GID,sure:(Date.now()-S.t0)/1000}).then(()=>{if(SAMPLY)try{localStorage.setItem('kayitBitti',P.k)}catch(e){}git(1)},()=>{
-    dugme.forEach(b=>b.disabled=false);$('ileri').textContent='Yeniden gönder';
+  S.gidiyor=true;dugme.forEach(b=>b.disabled=true);$('ileri').textContent='Gönderiliyor…';h.hidden=true;
+  iste({islem:'kaydet',p:P,y:yanitlar(),id:GID,sure:sure()/1000}).then(()=>{S.gidiyor=false;S.bitti=true;yarimSil();if(SAMPLY)try{localStorage.setItem('kayitBitti',P.k)}catch(e){}git(1)},()=>{
+    S.gidiyor=false;dugme.forEach(b=>b.disabled=false);$('ileri').textContent='Yeniden gönder';
     h.textContent=SIZ?'Yanıtlarınız gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin; yanıtlarınız bu sayfada duruyor.':'Yanıtların gönderilemedi. İnternet bağlantını kontrol edip yeniden dene; yanıtların bu sayfada duruyor.';h.hidden=false;
   });
 }
-function saatDegis(d){const v=S.y.saat;S.y.saat=v===undefined?(d<0?0:.5):Math.min(24,Math.max(0,v+d));$('s-saat').classList.remove('miss');saatYaz()}
+function saatDegis(d){const v=S.y.saat;S.y.saat=v===undefined?(d<0?0:.5):Math.min(24,Math.max(0,v+d));$('s-saat').classList.remove('miss');saatYaz();sakla()}
 app.addEventListener('change',e=>{if(e.target.type==='radio'){S.y[e.target.name]=e.target.value;e.target.closest('fieldset').classList.remove('miss')}
   if(e.target.name==='kayip')$('ileri').textContent=e.target.value==='evet'?'İleri':'Gönder';
   if(e.target.type==='checkbox'&&e.target.id!=='gez'){if(e.target.checked)S.y[e.target.id]=true;else delete S.y[e.target.id];e.target.closest('fieldset').classList.remove('miss')}});
 app.addEventListener('input',e=>{if(e.target.matches('textarea,input[type=text],input[type=email]')){const v=e.target.value.trim();if(v)S.y[e.target.id]=v;else delete S.y[e.target.id];e.target.closest('fieldset').classList.remove('miss')}});
+const eksikler=()=>GEZ?[]:[...app.querySelectorAll('fieldset[data-k],fieldset[data-istege]')].filter(f=>{
+  const v=S.y[f.dataset.k||f.dataset.istege],s=f.querySelector('[data-az]');
+  const x=v===undefined?!!f.dataset.k:s?!(/^\d+$/.test(v)&&+v>=+s.dataset.az&&+v<=+s.dataset.cok):!!f.querySelector('[type=email]')&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+  f.classList.toggle('miss',x);return x});
+['change','input'].forEach(o=>app.addEventListener(o,sakla));
 app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.id==='eksi')saatDegis(-.5);
   if(b.id==='arti')saatDegis(.5);
-  if(b.id==='geriye')git(-1);
-  if(b.id==='ileri'){const bos=GEZ?[]:[...app.querySelectorAll('fieldset[data-k],fieldset[data-istege]')].filter(f=>{const v=S.y[f.dataset.k||f.dataset.istege],s=f.querySelector('[data-az]');const x=v===undefined?!!f.dataset.k:!!s&&!(/^\d+$/.test(v)&&+v>=+s.dataset.az&&+v<=+s.dataset.cok);f.classList.toggle('miss',x);return x});
+  if(b.id==='geriye')geriDon();
+  if(b.id==='ileri'){const bos=eksikler();
     if(bos.length)bos[0].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});else if(yol().indexOf(S.sayfa)===yol().length-2)gonder();else git(1)}
 });
 $('serit').hidden=!P.deneme||MENU;
@@ -184,12 +221,12 @@ function basla(){
   app.innerHTML='<p class="dim" role="status">Form açılıyor…</p>';
   // Google bazen geç yanıt verir: 12 saniyede yanıt gelmezse bir kez daha sorulur
   const sor=()=>Promise.race([iste({islem:'durum',p:P}),new Promise((_,x)=>setTimeout(()=>x(new Error('gec')),12000))]);
-  sor().catch(sor).then(({durum})=>{if(durum==='acik'){$('bar').hidden=false;ciz(false)}else mesaj(...KAPALI[durum])},
+  sor().catch(sor).then(({durum})=>{if(durum==='acik'){$('bar').hidden=false;yarimAc();ciz(false)}else{if(durum==='dolu')yarimSil();mesaj(...KAPALI[durum])}},
     ()=>mesaj('Form açılamadı','İnternet bağlantını kontrol edip yeniden dene.',true));
 }
 app.addEventListener('click',e=>{if(e.target.id==='yenile')basla();
   if(e.target.id==='katil')setTimeout(()=>{if(!document.hidden&&$('acilmadi'))$('acilmadi').hidden=false},2500)});
-$('serit').addEventListener('click',e=>{if(e.target.id==='bastan'){e.preventDefault();try{localStorage.removeItem('kayitBitti');localStorage.removeItem('kayitKodu')}catch(h){}location.href=adres('kayit')}});
+$('serit').addEventListener('click',e=>{if(e.target.id==='bastan'){e.preventDefault();try{localStorage.removeItem('kayitBitti');localStorage.removeItem('kayitKodu');localStorage.removeItem(YARIM)}catch(h){}location.href=adres('kayit')}});
 addEventListener('hashchange',()=>location.reload()); // aynı sekmede yeni bildirim açılırsa
 if(MENU)menu();
 else if(SIZ&&!P.deneme){mesaj('Bu form henüz açık değil','Araştırma başladığında açılacak.')}
