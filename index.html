@@ -63,6 +63,8 @@ mark{background:var(--strip);color:inherit;padding:0 3px}
 <main id="app"></main>
 <script src="sorular.js"></script>
 <script>{
+// Ad, öğrenci numarası ve e-posta yalnızca bu ikinci adrese (ayrı iletişim tablosu) gider
+const ILETISIM='https://script.google.com/macros/s/AKfycbxqo7inIEld945_MNgYljmwSqfDWLdiqQ_QRXoCMJhMsvnU1qcd2RPr570ic4rOulBtQQ/exec';
 const ADRES='https://script.google.com/macros/s/AKfycbx2Dvf01pVnF8wAoMBC6gqe6kPfKkUuNeTyKcH_r2i34fCLR3W9Tu95_60sHlsAmouoAg/exec';
 // Katılımcı kodu # işaretinden sonra gelir; bu bölüm sunucuya (GitHub) gönderilmez: …/aksam-formu/#k=%SAMPLY_ID%&m=%MESSAGE_ID%&t=%TIMESTAMP_SENT%
 const Q=new URLSearchParams(location.search.slice(1)+'&'+location.hash.slice(1)),D=Q.get('deneme'),P={k:Q.get('k')||'',m:Q.get('m')||'',t:Q.get('t')||'',g:Q.get('g')==='7'||D==='aksam7'?7:1,deneme:['1','kayit','aksam','aksam7'].includes(D),f:D==='kayit'||['onam','baslangic'].includes(Q.get('f'))?'baslangic':'aksam'};
@@ -77,7 +79,7 @@ const BITTI=()=>{try{return localStorage.getItem('kayitBitti')===P.k}catch(e){re
 const GEZ=P.deneme&&Q.get('gez')==='1'; // sorular boş geçilebilir, hiçbir şey gönderilmez
 const MENU=D==='1'&&!P.k&&!Q.get('g')&&!Q.get('f');
 // Çerez gönderilmez (credentials: omit); böylece telefondaki Google hesapları formu etkilemez.
-const iste=async g=>{const r=await fetch(ADRES,{method:'POST',credentials:'omit',body:JSON.stringify(g)});const c=await r.json();if(c.hata)throw new Error(c.hata);return c};
+const iste=async(g,adr=ADRES)=>{const r=await fetch(adr,{method:'POST',credentials:'omit',body:JSON.stringify(g)});const c=await r.json();if(c.hata)throw new Error(c.hata);return c};
 const S={gun:P.g,sayfa:SIZ?(GEZ&&Q.get('sayfa')==='son'||!GEZ&&SAMPLY&&BITTI()?'bSon':'onam'):GEZ&&Q.get('sayfa')==='geri'?'geri':'giris',y:{},t0:0,gecen:0,bitti:false};
 S.bitti=S.sayfa==='bSon'&&!GEZ;
 let GID=Array.from({length:24},()=>Math.floor(Math.random()*36).toString(36)).join('');
@@ -136,7 +138,7 @@ const TEL=/Android/i.test(navigator.userAgent)?'android':/iPhone|iPad|iPod/.test
 const SAMPLY_ADIM=()=>`<h2>Akşam bildirimleri</h2><p>Bildirimler ücretsiz Samply uygulamasından gelir. Kurulum yaklaşık 30 saniye sürer.</p><ol class="adim"><li>Uygulamayı indirin.${(TEL?[TEL]:['ios','android']).map(t=>`<a class="dug cizgi" href="${MAGAZA[t]}">Samply’yi indir${TEL?'':t==='ios'?' (iPhone)':' (Android)'}</a>`).join('')}</li><li>Uygulamayı açın. E-postanızı yazıp yeni bir parola belirleyerek üye olun ve bildirimlere izin verin.</li><li>Bu sayfaya dönüp düğmeye dokunun.<a class="dug" id="katil" href="samply://--/study?id=${SAMPLY}&code=${P.k}">Samply’de katıl</a><p class="dim" id="acilmadi" role="status" hidden>Açılmadıysa önce ilk iki adımı tamamlayıp düğmeye yeniden dokunun.</p></li></ol><p>Hepsi bu. İlk bildiriminiz, katıldığınız günün ertesi akşamı 20.00’de gelecek.</p>`;
 Object.assign(CIZ,{
 onam:()=>`<h1 tabindex="-1">Bilgilendirilmiş onam formu</h1>${TEL?'':'<div class="box"><p><strong>Bu sayfayı telefonunuzdan açın.</strong></p></div>'}<p><strong>Araştırmanın adı:</strong> ${esc(ONAM.arastirma)}</p><p><strong>Araştırmacılar:</strong> ${esc(ONAM.arastirmacilar)}</p><p>Sayın Katılımcı,</p>${ONAM.metin.map(p=>`<p>${metinle(p)}</p>`).join('')}${ONAM.onaylar.map((d,i)=>onayKutu('onay'+(i+1),d,true)).join('')}`,
-iletisim:()=>`<h1 tabindex="-1">İletişim bilgileri</h1><p>${ONAM.iletisim}</p>${P.deneme?'<div class="box"><p>Bu bir deneme. Buraya yazdıklarınız hiçbir yere gönderilmez; alanları boş da bırakabilirsiniz.</p></div>':''}${ONAM.alanlar.map(([k,d])=>`<fieldset ${!P.deneme&&k!=='ogrno'?'data-k':'data-istege'}="${k}"><legend><label for="${k}">${d}</label></legend><input type="${k==='eposta'?'email':'text'}" id="${k}" value="${esc(S.y[k]||'')}" autocomplete="off"><p class="m">${k==='eposta'?'Geçerli bir e-posta adresi yazınız.':'Bu alanı doldurunuz.'}</p></fieldset>`).join('')}`,
+iletisim:()=>`<h1 tabindex="-1">İletişim bilgileri</h1><p>${ONAM.iletisim}</p>${P.deneme?'<div class="box"><p>Bu bir deneme. Ad ve e-posta yazarsanız iletişim tablosuna “deneme” işaretiyle kaydedilir; alanları boş da bırakabilirsiniz.</p></div>':''}${ONAM.alanlar.map(([k,d])=>`<fieldset ${!P.deneme&&k!=='ogrno'?'data-k':'data-istege'}="${k}"><legend><label for="${k}">${d}</label></legend><input type="${k==='eposta'?'email':'text'}" id="${k}" value="${esc(S.y[k]||'')}" autocomplete="off"><p class="m">${k==='eposta'?'Geçerli bir e-posta adresi yazınız.':'Bu alanı doldurunuz.'}</p></fieldset>`).join('')}`,
 bGiris:()=>`<h1 tabindex="-1">Başlangıç anketi</h1><p>Yaklaşık 15 dakika sürer ve yalnızca bir kez doldurulur.</p>`,
 hakkinda:()=>`<h1 tabindex="-1">Hakkınızda</h1>`+HAKKINDA.map(alan).join(''),
 kayip:()=>`<h1 tabindex="-1">Kayıp deneyimi</h1><p>Bu bölüm isteğe bağlıdır. Yanıtlamadan da ilerleyebilirsiniz.</p>`+alan(KAYIP[0]),
@@ -185,14 +187,15 @@ addEventListener('popstate',e=>{
   S.n=e.state.n;
   if(yol().includes(e.state.s)){S.sayfa=e.state.s;ciz(true);sakla()}
 });
-// Onaylar, ad, öğrenci numarası ve e-posta tabloya gönderilmez; iletişim tablosu henüz kurulmadı
+// Ad, öğrenci numarası ve e-posta yanıt tablosuna gönderilmez; anket bitince ayrı iletişim tablosuna aynı kodla yazılır
+const iletisimYaz=()=>SIZ&&S.y.ad&&S.y.eposta?iste({kod:P.k,id:GID,deneme:P.deneme,ad:S.y.ad,ogrno:S.y.ogrno,eposta:S.y.eposta,onay:ONAM.onaylar.map((_,i)=>S.y['onay'+(i+1)]===true),onam:'2026-12-26'},ILETISIM):null;
 const ANKET=[...HAKKINDA,...KAYIP].map(q=>q.k).concat(OLCEKLER.flatMap(o=>o.maddeler.map((_,i)=>o.on+(i+1))));
 const yanitlar=()=>SIZ?Object.fromEntries(ANKET.filter(k=>k in S.y).map(k=>[k,S.y[k]])):S.y;
 function gonder(){
   if(GEZ)return git(1);
   const dugme=app.querySelectorAll('nav button'),h=$('hata');
   S.gidiyor=true;dugme.forEach(b=>b.disabled=true);$('ileri').textContent='Gönderiliyor…';h.hidden=true;
-  iste({islem:'kaydet',p:P,y:yanitlar(),id:GID,sure:sure()/1000}).then(()=>{S.gidiyor=false;S.bitti=true;yarimSil();if(SAMPLY)try{localStorage.setItem('kayitBitti',P.k)}catch(e){}git(1)},()=>{
+  Promise.all([iste({islem:'kaydet',p:P,y:yanitlar(),id:GID,sure:sure()/1000}),iletisimYaz()]).then(()=>{S.gidiyor=false;S.bitti=true;yarimSil();if(SAMPLY)try{localStorage.setItem('kayitBitti',P.k)}catch(e){}git(1)},()=>{
     S.gidiyor=false;dugme.forEach(b=>b.disabled=false);$('ileri').textContent='Yeniden gönder';
     h.textContent=SIZ?'Yanıtlarınız gönderilemedi. İnternet bağlantınızı kontrol edip yeniden deneyin; yanıtlarınız bu sayfada duruyor.':'Yanıtların gönderilemedi. İnternet bağlantını kontrol edip yeniden dene; yanıtların bu sayfada duruyor.';h.hidden=false;
   });
